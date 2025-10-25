@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
+/* ====== Variables de base ====== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff9f0;
+  --foreground: #473c36;
 }
 
+/* ====== Palette WePair (Tailwind v4 — tokens) ====== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #473c36;
+  --color-rose-dark: #a30534;
+  --color-rose-mid: #e33971;
+  --color-rose-light: #ff788c;
+  --color-beige: #f0e6df;
+  --color-white: #fff9f0;
+
+  /* Accents catégories */
+  --color-bleu-clair: #7E9EBE;  /* ← ; AJOUTÉS */
+  --color-orange:     #D9A66A;
+  --color-jaune:      #D3839A;
+  --color-violet:     #835DA0;
+  --color-vert:       #6AB399;
+  --color-rouge:      #B96E6E;
+  --color-gris-bleu:  #6B7280;
+
+  /* Fonds */
+  --color-shell: #ede5df;        /* header/footer */
+  --color-shell-light: #f7f2ed;  /* page (un poil + clair) */
+  --color-bg: var(--color-shell-light); /* ← source unique pour body */
+  
+  /* Opacités utiles */
+  --color-ink-60: color-mix(in oklch, var(--color-ink) 60%, transparent);
+  --color-ink-80: color-mix(in oklch, var(--color-ink) 80%, transparent);
+  --color-rose-light-60: color-mix(in oklch, var(--color-rose-light) 60%, transparent);
+} /* <-- bien fermer le bloc @theme ! */
+
+/* === UTILITAIRES CALENDRIER (jamais purgés) === */
+@layer utilities {
+  /* Concert #7E9EBE */
+  .bg-cal-concert-60 { background-color: #7E9EBE99; }
+  .ring-cal-concert-30 { --tw-ring-color: #7E9EBE4D; }
+  .border-cal-concert-40 { border-color: #7E9EBE66; }
+
+  /* Festival #D9A66A */
+  .bg-cal-festival-60 { background-color: #D9A66A99; }
+  .ring-cal-festival-30 { --tw-ring-color: #D9A66A4D; }
+  .border-cal-festival-40 { border-color: #D9A66A66; }
+
+  /* Fête #D3839A */
+  .bg-cal-fete-60 { background-color: #D3839A99; }
+  .ring-cal-fete-30 { --tw-ring-color: #D3839A4D; }
+  .border-cal-fete-40 { border-color: #D3839A66; }
+
+  /* Sport #835DA0 (⚠ corrigé, pas #835DA0F) */
+  .bg-cal-sport-60 { background-color: #835DA099; }
+  .ring-cal-sport-30 { --tw-ring-color: #835DA04D; }
+  .border-cal-sport-40 { border-color: #835DA066; }
+
+  /* Culture #6AB399 (⚠ corrigé, pas #6AB399F) */
+  .bg-cal-culture-60 { background-color: #6AB39999; }
+  .ring-cal-culture-30 { --tw-ring-color: #6AB3994D; }
+  .border-cal-culture-40 { border-color: #6AB39966; }
+
+  /* National #B96E6E */
+  .bg-cal-national-60 { background-color: #B96E6E99; }
+  .ring-cal-national-30 { --tw-ring-color: #B96E6E4D; }
+  .border-cal-national-40 { border-color: #B96E6E66; }
+
+  /* Art #B96E6E */
+  .bg-cal-art-60 { background-color: #6e74b999; }
+  .ring-cal-art-30 { --tw-ring-color: #6e74b94d; }
+  .border-cal-art-40 { border-color: #6e74b966; }
+
+  /* Default #6B7280 */
+  .bg-cal-default-60 { background-color: #6B728099; }
+  .ring-cal-default-20 { --tw-ring-color: #6B728033; } /* ~20% */
+  .border-cal-default-40 { border-color: #6B728066; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ====== Base ====== */
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  header {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  footer {
+    box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.04);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1, h2, h3, h4 {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+img {
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+/* ====== Rendu magazine léger (sans plugin typography) ====== */
+.prose-lite {
+  line-height: 1.75;
+  color: var(--color-ink); /* au lieu de ink-900 */
+}
+.prose-lite h1, .prose-lite h2, .prose-lite h3 {
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+}
+.prose-lite h2 { font-size: 1.5rem; }
+.prose-lite h3 { font-size: 1.25rem; }
+.prose-lite p { margin: 1em 0; }
+.prose-lite ul, .prose-lite ol { margin: .75em 0 .75em 1.25em; }
+.prose-lite li { margin: .25em 0; }
+.prose-lite figure img {
+  border-radius: 1rem;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose-lite figcaption { color: var(--color-ink-60); }
+.prose-lite blockquote { font-style: italic; }
+
+/* ====== Variante prose (si tu l’utilises) ====== */
+.prose {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-ink);
+}
+.prose h1, .prose h2, .prose h3 {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose a,
+.prose-lite a {
+  color: var(--color-rose-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.prose a:hover,
+.prose-lite a:hover {
+  text-decoration: underline;
 }
